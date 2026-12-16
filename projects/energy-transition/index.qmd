@@ -108,18 +108,23 @@ md`*Right column: probability of reaching the 2030 target. See each country in t
 
 ## Data table
 
+Search a country or click its name to open its profile.
+
 ```{ojs}
 //| echo: false
 tableData = data.map((d) => ({...d, range80: `${d.lo80}–${d.hi80}`}))
 viewof search = Inputs.search(tableData, {placeholder: "Search a country"})
-Inputs.table(search, {
+html`<div class="table-no-select">${Inputs.table(search, {
   columns: ["country", "share", "target", "median", "range80", "prob"],
   header: {country: "Country", share: "Latest %", target: "Target 2030 %", median: "Most likely 2030 %",
            range80: "80% range", prob: "Chance of target"},
-  format: {prob: (v, i, rows) => v === null ? rows[i].status : pct(v)},
+  format: {
+    country: (v, i, rows) => html`<a href="country.html?c=${rows[i].code}">${v}</a>`,
+    prob: (v, i, rows) => v === null ? rows[i].status : pct(v)
+  },
   layout: "auto",
   sort: "prob", reverse: true, rows: 15
-})
+})}</div>`
 ```
 
 ## How it works
