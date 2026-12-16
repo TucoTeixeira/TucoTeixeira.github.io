@@ -1,0 +1,24 @@
+---
+title: "Arthur Teixeira"
+subtitle: "Data analyst · applied statistics"
+---
+
+I turn messy data into answers people can act on, with Python, R, SQL and a statistician's care
+for uncertainty.
+
+## Projects
+
+### [Will countries hit their 2030 renewable electricity targets?](projects/energy-transition/index.qmd)
+
+An open data pipeline and a validated statistical model that estimate, for 65 countries, the
+probability of reaching their own 2030 renewable electricity target.
+
+- **Pipeline:** Ember API → Parquet → dbt + DuckDB with data tests, scheduled with GitHub Actions
+  (Airflow DAG for local runs).
+- **Statistics (R):** component model for wind/solar and hydro, back-tested on 2015–2025 and
+  calibrated with conformal prediction so that 80% ranges hold 80% of the time.
+- **Site:** Quarto + Observable Plot, rebuilt automatically every month.
+
+[Ranking](projects/energy-transition/index.qmd) ·
+[Country profiles](projects/energy-transition/country.qmd) ·
+[Code](https://github.com/TucoTeixeira/energy-transition-tracker)

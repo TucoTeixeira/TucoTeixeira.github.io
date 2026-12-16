@@ -1,0 +1,50 @@
+name: Publish site
+
+# Rebuilds the site with the latest model outputs and publishes it to GitHub Pages.
+# Runs on every push, monthly after the data pipeline and analysis, and on demand.
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "0 12 20 * *"   # after the monthly pipeline (06:00) and analysis (09:00) runs
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download model outputs from the project repository
+        env:
+          SRC: https://raw.githubusercontent.com/TucoTeixeira/energy-transition-tracker/analysis-output/forecast_v2
+        run: |
+          mkdir -p projects/energy-transition/data
+          for f in forecast_v2_summary.csv forecast_v2_fan.csv annual_history.csv; do
+            curl --fail --silent --show-error --retry 3 -o "projects/energy-transition/data/$f" "$SRC/$f"
+          done
+          wc -l projects/energy-transition/data/*.csv
+      - uses: quarto-dev/quarto-actions/setup@v2
+      - run: quarto render
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

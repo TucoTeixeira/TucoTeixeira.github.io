@@ -1,0 +1,6 @@
+_site/
+.quarto/
+projects/energy-transition/data/
+
+/.quarto/
+**/*.quarto_ipynb

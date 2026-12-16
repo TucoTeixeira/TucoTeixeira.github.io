@@ -1,0 +1,33 @@
+project:
+  type: website
+  output-dir: _site
+
+website:
+  title: "Arthur Teixeira"
+  site-url: https://tucoteixeira.github.io
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: Projects
+        menu:
+          - href: projects/energy-transition/index.qmd
+            text: "Energy transition: 2030 targets"
+          - href: projects/energy-transition/country.qmd
+            text: "Energy transition: country profiles"
+    right:
+      - icon: github
+        href: https://github.com/TucoTeixeira
+        aria-label: GitHub
+      - icon: linkedin
+        href: https://www.linkedin.com/in/arthur-teixeira-b93619215
+        aria-label: LinkedIn
+  page-footer:
+    left: "Arthur Teixeira"
+    right: "Built with [Quarto](https://quarto.org). Energy data: [Ember](https://ember-energy.org/) (CC BY 4.0)."
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: false
