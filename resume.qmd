@@ -1,0 +1,7 @@
+---
+title: "Resume"
+---
+
+[[]{.bi .bi-download} Download PDF](files/ArthurTeixeira_Resume.pdf){.btn .btn-primary download=""}
+
+[![Resume of Arthur Teixeira, page 1](files/resume-preview.jpg){.resume-preview fig-alt="Resume of Arthur Teixeira (one page). Download the PDF for the full text."}](files/ArthurTeixeira_Resume.pdf)

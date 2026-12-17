@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - files/
   output-dir: _site
 
 website:
@@ -14,6 +16,8 @@ website:
         text: Projects
       - href: about.qmd
         text: About
+      - href: resume.qmd
+        text: Resume
     right:
       - icon: github
         href: https://github.com/TucoTeixeira
@@ -31,4 +35,5 @@ format:
       light: cosmo
       dark: darkly
     css: styles.css
+    include-after-body: _theme-toggle.html
     toc: false

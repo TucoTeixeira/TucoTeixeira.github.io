@@ -24,3 +24,15 @@ body.quarto-dark { --text-strong: #e6e6e6; --muted-text: #a6a6a6; --line: #3a3a3
 .quarto-grid-item .card-img-top img, .quarto-grid-item img.thumbnail-image { object-position: top; }
 body.quarto-dark .hero-links .btn-outline-secondary { color: #e6e6e6; border-color: #8a8a8a; }
 body.quarto-dark .hero-links .btn-outline-secondary:hover { background: #3a3a3a; }
+
+/* Light/dark toggle: moon in light mode, sun in dark mode, placed at the far right */
+.quarto-color-scheme-toggle.theme-toggle-moved { order: 1000; margin-left: .75rem; display: inline-flex; align-items: center; color: #545555; }
+body.quarto-dark .quarto-color-scheme-toggle.theme-toggle-moved { color: #dee2e6; }
+.quarto-color-scheme-toggle .bi::before {
+  background-image: none !important; font-family: "bootstrap-icons" !important;
+  content: "\f495" !important; width: auto !important; height: auto !important; font-size: 1.15rem;
+}
+.quarto-color-scheme-toggle.alternate .bi::before { content: "\f5a1" !important; }
+
+/* Resume page */
+.resume-preview { width: 100%; max-width: 820px; margin-top: 1rem; border: 1px solid var(--line); border-radius: 6px; box-shadow: 0 2px 10px rgba(0,0,0,.08); }

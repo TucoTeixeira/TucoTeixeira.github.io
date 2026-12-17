@@ -1,0 +1,17 @@
+<script>
+// Move the light/dark toggle to the far right of the navbar and give it a clear label.
+window.addEventListener("DOMContentLoaded", () => {
+  const toggle = document.querySelector(".quarto-color-scheme-toggle");
+  const search = document.getElementById("quarto-search");
+  if (!toggle || !search) return;
+  search.after(toggle);
+  toggle.classList.add("theme-toggle-moved");
+  const label = () => {
+    const dark = document.body.classList.contains("quarto-dark");
+    toggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+    toggle.setAttribute("aria-label", toggle.title);
+  };
+  label();
+  new MutationObserver(label).observe(document.body, {attributes: true, attributeFilter: ["class"]});
+});
+</script>

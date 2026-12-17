@@ -30,6 +30,7 @@ for uncertainty.]{.lead}
 ::: {.hero-links}
 [See projects](projects.qmd){.btn .btn-primary}
 [About me](about.qmd){.btn .btn-outline-secondary}
+[Resume](resume.qmd){.btn .btn-outline-secondary}
 [[]{.bi .bi-github} GitHub](https://github.com/TucoTeixeira){.btn .btn-outline-secondary}
 [[]{.bi .bi-linkedin} LinkedIn](https://www.linkedin.com/in/arthur-teixeira-b93619215){.btn .btn-outline-secondary}
 :::
