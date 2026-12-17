@@ -10,6 +10,23 @@ subtitle: "History, 2030 projection and the chance of reaching the target"
 
 ```{ojs}
 //| echo: false
+// Follows the site's light/dark toggle; every chart below redraws when it changes.
+isDark = Generators.observe((notify) => {
+  const check = () => notify(document.body.classList.contains("quarto-dark"));
+  check();
+  const mo = new MutationObserver(check);
+  mo.observe(document.body, {attributes: true, attributeFilter: ["class"]});
+  return () => mo.disconnect();
+})
+// Series colours validated for colour-blind separation and contrast on each surface.
+pal = isDark
+  ? {bg: "#222222", text: "#e6e6e6", muted: "#a6a6a6", blue: "#4a9af0", blueSoft: "#2c5788", band95: "#1f3a5c", band80: "#2c5788", orange: "#ec7a3e", green: "#12b58f"}
+  : {bg: "#ffffff", text: "#191919", muted: "#666666", blue: "#257de0", blueSoft: "#b6d5f8", band95: "#cce3fd", band80: "#9dc8f7", orange: "#f47230", green: "#00b894"}
+tipStyle = ({fill: pal.bg, stroke: pal.muted})
+```
+
+```{ojs}
+//| echo: false
 num = (v) => (v === "NA" || v === "" || v == null) ? null : +v
 shortName = new Map([["TZA", "Tanzania"], ["XKX", "Kosovo"], ["MDA", "Moldova"], ["VNM", "Viet Nam"]])
 nameOf = (code, name) => shortName.get(code) ?? name.replace(/^The /, "")
@@ -59,9 +76,9 @@ html`<h2 class="country-headline">${headline}</h2>
 //| echo: false
 {
   const series = [
-    {key: "total", label: "All renewables", color: "#257de0"},
-    {key: "vre", label: "Wind + solar", color: "#f47230"},
-    {key: "other", label: "Hydro, bioenergy and other", color: "#00b894"}
+    {key: "total", label: "All renewables", color: pal.blue},
+    {key: "vre", label: "Wind + solar", color: pal.orange},
+    {key: "other", label: "Hydro, bioenergy and other", color: pal.green}
   ];
   const lines = series.flatMap((ser) => h.map((d) => ({year: d.year, value: d[ser.key], series: ser.label, color: ser.color})));
   const last = h[h.length - 1];
@@ -70,17 +87,17 @@ html`<h2 class="country-headline">${headline}</h2>
     width: Math.min(width, 900), height: 420, marginRight: 24, marginTop: 30,
     x: {domain: [2000, 2030], label: null, tickFormat: "d"},
     y: {domain: [0, 100], label: "% of electricity generation", grid: true},
-    style: {fontSize: "12px", color: "#191919"},
+    style: {fontSize: "12px", color: pal.text, background: "transparent"},
     marks: [
-      Plot.areaY(f, {x: "year", y1: "lo95", y2: "hi95", fill: "#cce3fd", fillOpacity: 0.7}),
-      Plot.areaY(f, {x: "year", y1: "lo80", y2: "hi80", fill: "#9dc8f7", fillOpacity: 0.8}),
-      Plot.line(f, {x: "year", y: "median", stroke: "#257de0", strokeWidth: 2, strokeDasharray: "4,3"}),
+      Plot.areaY(f, {x: "year", y1: "lo95", y2: "hi95", fill: pal.band95, fillOpacity: 0.7}),
+      Plot.areaY(f, {x: "year", y1: "lo80", y2: "hi80", fill: pal.band80, fillOpacity: 0.8}),
+      Plot.line(f, {x: "year", y: "median", stroke: pal.blue, strokeWidth: 2, strokeDasharray: "4,3"}),
       Plot.line(lines, {x: "year", y: "value", z: "series", stroke: "color", strokeWidth: 2}),
-      s.target === null ? null : Plot.ruleY([s.target], {stroke: "#191919", strokeDasharray: "6,4", strokeWidth: 1.5}),
-      s.target === null ? null : Plot.text([s.target], {x: 2000, y: (d) => d, text: (d) => `2030 target: ${d}%`, dy: -9, textAnchor: "start", fill: "#191919", stroke: "white", strokeWidth: 4, paintOrder: "stroke"}),
-      Plot.text(ends, {x: "year", y: "value", text: "label", dx: -6, dy: -9, textAnchor: "end", fill: "#191919", stroke: "white", strokeWidth: 4, paintOrder: "stroke"}),
-      Plot.tip(lines, Plot.pointer({x: "year", y: "value", title: (d) => `${d.series}, ${d.year}: ${d.value.toFixed(1)}%`})),
-      Plot.tip(f.slice(1), Plot.pointerX({x: "year", y: "median",
+      s.target === null ? null : Plot.ruleY([s.target], {stroke: pal.text, strokeDasharray: "6,4", strokeWidth: 1.5}),
+      s.target === null ? null : Plot.text([s.target], {x: 2000, y: (d) => d, text: (d) => `2030 target: ${d}%`, dy: -9, textAnchor: "start", fill: pal.text, stroke: pal.bg, strokeWidth: 4, paintOrder: "stroke"}),
+      Plot.text(ends, {x: "year", y: "value", text: "label", dx: -6, dy: -9, textAnchor: "end", fill: pal.text, stroke: pal.bg, strokeWidth: 4, paintOrder: "stroke"}),
+      Plot.tip(lines, Plot.pointer({...tipStyle, x: "year", y: "value", title: (d) => `${d.series}, ${d.year}: ${d.value.toFixed(1)}%`})),
+      Plot.tip(f.slice(1), Plot.pointerX({...tipStyle, x: "year", y: "median",
         title: (d) => `Projection ${d.year}\nMost likely: ${d.median.toFixed(1)}%\n80% range: ${d.lo80.toFixed(1)}–${d.hi80.toFixed(1)}%\n95% range: ${d.lo95.toFixed(1)}–${d.hi95.toFixed(1)}%`}))
     ]
   });

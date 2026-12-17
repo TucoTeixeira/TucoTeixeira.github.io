@@ -20,6 +20,23 @@ actually changed since 2000.
 
 ```{ojs}
 //| echo: false
+// Follows the site's light/dark toggle; every chart below redraws when it changes.
+isDark = Generators.observe((notify) => {
+  const check = () => notify(document.body.classList.contains("quarto-dark"));
+  check();
+  const mo = new MutationObserver(check);
+  mo.observe(document.body, {attributes: true, attributeFilter: ["class"]});
+  return () => mo.disconnect();
+})
+// Series colours validated for colour-blind separation and contrast on each surface.
+pal = isDark
+  ? {bg: "#222222", text: "#e6e6e6", muted: "#a6a6a6", blue: "#4a9af0", blueSoft: "#2c5788", band95: "#1f3a5c", band80: "#2c5788", orange: "#ec7a3e", green: "#12b58f"}
+  : {bg: "#ffffff", text: "#191919", muted: "#666666", blue: "#257de0", blueSoft: "#b6d5f8", band95: "#cce3fd", band80: "#9dc8f7", orange: "#f47230", green: "#00b894"}
+tipStyle = ({fill: pal.bg, stroke: pal.muted})
+```
+
+```{ojs}
+//| echo: false
 raw = FileAttachment("data/forecast_v2_summary.csv").csv({typed: false})
 shortName = new Map([["TZA", "Tanzania"], ["XKX", "Kosovo"], ["MDA", "Moldova"], ["VNM", "Viet Nam"]])
 num = (v) => (v === "NA" || v === "" || v == null) ? null : +v
@@ -72,11 +89,11 @@ sorted = {
   if (sortBy === "gap") return r.sort((a, b) => b.gap - a.gap);
   return r.sort((a, b) => b.prob - a.prob || a.country.localeCompare(b.country));
 }
-legend = html`<div style="display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.85rem;color:#666;margin:.25rem 0 .5rem">
-  <span><svg width="14" height="10"><circle cx="7" cy="5" r="4" fill="#257de0"/></svg> Most likely 2030 share</span>
-  <span><svg width="26" height="10"><line x1="3" x2="23" y1="5" y2="5" stroke="#b6d5f8" stroke-width="6" stroke-linecap="round"/></svg> 80% range</span>
-  <span><svg width="10" height="12"><line x1="5" x2="5" y1="0" y2="12" stroke="#191919" stroke-width="2"/></svg> 2030 target</span>
-  <span><svg width="14" height="10"><circle cx="7" cy="5" r="3" fill="white" stroke="#666" stroke-width="1.5"/></svg> Latest share</span>
+legend = html`<div style="display:flex;gap:1.25rem;flex-wrap:wrap;font-size:.85rem;color:var(--muted-text);margin:.25rem 0 .5rem">
+  <span><svg width="14" height="10"><circle cx="7" cy="5" r="4" fill="${pal.blue}"/></svg> Most likely 2030 share</span>
+  <span><svg width="26" height="10"><line x1="3" x2="23" y1="5" y2="5" stroke="${pal.blueSoft}" stroke-width="6" stroke-linecap="round"/></svg> 80% range</span>
+  <span><svg width="10" height="12"><line x1="5" x2="5" y1="0" y2="12" stroke="${pal.text}" stroke-width="2"/></svg> 2030 target</span>
+  <span><svg width="14" height="10"><circle cx="7" cy="5" r="3" fill="${pal.bg}" stroke="${pal.muted}" stroke-width="1.5"/></svg> Latest share</span>
 </div>`
 ```
 
@@ -89,14 +106,15 @@ Plot.plot({
   marginRight: 70,
   x: {domain: [0, 100], label: null, grid: true, axis: "both", tickFormat: (d) => d + "%"},
   y: {domain: sorted.map((d) => d.country), label: null, tickSize: 0},
-  style: {fontSize: "12px", color: "#191919"},
+  style: {fontSize: "12px", color: pal.text, background: "transparent"},
   marks: [
-    Plot.ruleY(sorted, {y: "country", x1: "lo80", x2: "hi80", stroke: "#b6d5f8", strokeWidth: 6, strokeLinecap: "round"}),
-    Plot.dot(sorted, {y: "country", x: "share", r: 3, fill: "white", stroke: "#666666", strokeWidth: 1.5}),
-    Plot.tickX(sorted, {y: "country", x: "target", stroke: "#191919", strokeWidth: 2}),
-    Plot.dot(sorted, {y: "country", x: "median", r: 4, fill: "#257de0", stroke: "white", strokeWidth: 1}),
-    Plot.text(sorted, {y: "country", text: (d) => pct(d.prob), frameAnchor: "right", dx: 50, fill: "#191919", fontWeight: 600}),
+    Plot.ruleY(sorted, {y: "country", x1: "lo80", x2: "hi80", stroke: pal.blueSoft, strokeWidth: 6, strokeLinecap: "round"}),
+    Plot.dot(sorted, {y: "country", x: "share", r: 3, fill: pal.bg, stroke: pal.muted, strokeWidth: 1.5}),
+    Plot.tickX(sorted, {y: "country", x: "target", stroke: pal.text, strokeWidth: 2}),
+    Plot.dot(sorted, {y: "country", x: "median", r: 4, fill: pal.blue, stroke: pal.bg, strokeWidth: 1}),
+    Plot.text(sorted, {y: "country", text: (d) => pct(d.prob), frameAnchor: "right", dx: 50, fill: pal.text, fontWeight: 600}),
     Plot.tip(sorted, Plot.pointerY({
+      ...tipStyle,
       y: "country", x: "median",
       title: (d) => `${d.country}\nChance of reaching the target: ${pct(d.prob)}\nTarget 2030: ${d.target}%\nMost likely 2030: ${d.median}% (80% range ${d.lo80}–${d.hi80}%)\nLatest (${d.lastYear}): ${d.share}%`
     }))

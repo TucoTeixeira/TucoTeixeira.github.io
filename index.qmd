@@ -1,6 +1,6 @@
 ---
 title: "Arthur Teixeira"
-subtitle: "Data analyst · applied statistics"
+title-block-banner: false
 page-layout: full
 listing:
   id: featured
@@ -12,11 +12,28 @@ listing:
   grid-columns: 2
 ---
 
-::: {.hero}
-I turn messy data into answers people can act on, with Python, R, SQL and a statistician's care
-for uncertainty.
+```{=html}
+<style>#title-block-header { display: none; }</style>
+```
 
-[See projects](projects.qmd){.btn .btn-primary} [About me](about.qmd){.btn .btn-outline-secondary}
+::: {.hero}
+![](images/avatar.jpg){.hero-photo fig-alt="Photo of Arthur Teixeira at his desk"}
+
+::: {.hero-text}
+# Arthur Teixeira
+
+[Data analyst · applied statistics]{.hero-role}
+
+[I turn messy data into answers people can act on, with Python, R, SQL and a statistician's care
+for uncertainty.]{.lead}
+
+::: {.hero-links}
+[See projects](projects.qmd){.btn .btn-primary}
+[About me](about.qmd){.btn .btn-outline-secondary}
+[[]{.bi .bi-github} GitHub](https://github.com/TucoTeixeira){.btn .btn-outline-secondary}
+[[]{.bi .bi-linkedin} LinkedIn](https://www.linkedin.com/in/arthur-teixeira-b93619215){.btn .btn-outline-secondary}
+:::
+:::
 :::
 
 ## Featured project

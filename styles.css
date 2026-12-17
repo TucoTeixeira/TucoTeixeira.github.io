@@ -1,25 +1,26 @@
-.viz-root {
-  --surface-1: #ffffff;
-  --text-primary: #191919;
-  --text-secondary: #666666;
-  --grid: #e6e6e6;
-  --series-1: #257de0;
-  --series-1-soft: #b6d5f8;
-}
+:root { --text-strong: #191919; --muted-text: #666666; --line: #e6e6e6; }
+body.quarto-dark { --text-strong: #e6e6e6; --muted-text: #a6a6a6; --line: #3a3a3a; }
 .kpi-row { display: flex; gap: 1rem; flex-wrap: wrap; margin: 1.25rem 0 1.5rem; }
-.kpi { flex: 1 1 10rem; border: 1px solid var(--grid, #e6e6e6); border-radius: 8px; padding: .75rem 1rem; }
-.kpi .value { font-size: 2rem; font-weight: 600; line-height: 1.1; color: #191919; }
-.kpi .label { font-size: .85rem; color: #666666; }
-.draft-note { font-size: .85rem; color: #666666; }
+.kpi { flex: 1 1 10rem; border: 1px solid var(--line); border-radius: 8px; padding: .75rem 1rem; }
+.kpi .value { font-size: 2rem; font-weight: 600; line-height: 1.1; color: var(--text-strong); }
+.kpi .label { font-size: .85rem; color: var(--muted-text); }
+.draft-note { font-size: .85rem; color: var(--muted-text); }
 .country-headline { font-size: 1.6rem; margin: 1rem 0 .5rem; border: 0; }
-.chart-note { font-size: .85rem; color: #666666; }
+.chart-note { font-size: .85rem; color: var(--muted-text); }
 
 /* The ranking table is read-only: hide the row-selection column from Observable Inputs. */
 .table-no-select table tr > :first-child { display: none; }
 
 /* Home */
-.hero { font-size: 1.2rem; max-width: 42rem; margin: 1rem 0 2rem; }
-.hero .btn { margin: .75rem .5rem 0 0; }
+.hero { display: flex; gap: 2.5rem; align-items: center; flex-wrap: wrap; margin: 1.5rem 0 2.5rem; }
+.hero-photo { width: 180px; height: 180px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
+.hero-text { flex: 1 1 22rem; max-width: 40rem; }
+.hero-text h1 { margin: 0 0 .25rem; }
+.hero-role { font-size: 1.15rem; color: var(--muted-text); margin-bottom: 1rem; }
+.hero-text .lead { font-size: 1.2rem; }
+.hero-links .btn { margin: .5rem .5rem 0 0; }
 
 /* Listing cards: show the top of the chart (axis + first rows) */
 .quarto-grid-item .card-img-top img, .quarto-grid-item img.thumbnail-image { object-position: top; }
+body.quarto-dark .hero-links .btn-outline-secondary { color: #e6e6e6; border-color: #8a8a8a; }
+body.quarto-dark .hero-links .btn-outline-secondary:hover { background: #3a3a3a; }
