@@ -16,3 +16,10 @@
 
 /* The ranking table is read-only: hide the row-selection column from Observable Inputs. */
 .table-no-select table tr > :first-child { display: none; }
+
+/* Home */
+.hero { font-size: 1.2rem; max-width: 42rem; margin: 1rem 0 2rem; }
+.hero .btn { margin: .75rem .5rem 0 0; }
+
+/* Listing cards: show the top of the chart (axis + first rows) */
+.quarto-grid-item .card-img-top img, .quarto-grid-item img.thumbnail-image { object-position: top; }

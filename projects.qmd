@@ -1,0 +1,13 @@
+---
+title: "Projects"
+listing:
+  contents: projects/*/index.qmd
+  type: grid
+  sort: "date desc"
+  categories: true
+  fields: [image, title, description, categories]
+  grid-columns: 2
+---
+
+End-to-end projects built on public data: from collection and data quality to statistical
+modelling and an interactive page. Each one links to its full source code.

@@ -1,6 +1,10 @@
 ---
 title: "Will countries hit their 2030 renewable electricity targets?"
 subtitle: "Probabilistic projections for 65 countries, from Ember's open data"
+description: "Open data pipeline and a back-tested statistical model that estimate each country's chance of reaching its own 2030 renewable electricity target."
+image: thumbnail.png
+categories: [Python, R, dbt, DuckDB, GitHub Actions, Forecasting]
+date: 2026-12-16
 ---
 
 ::: {.draft-note}

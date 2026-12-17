@@ -1,0 +1,30 @@
+---
+title: "About"
+---
+
+::: {.callout-note}
+**Draft for Arthur to review.** Replace this text in your own words; keep it short.
+:::
+
+I'm a statistics student and a data analyst. I build the whole path from raw data to a
+decision: collecting and cleaning the data, testing it, modelling it, and presenting the result
+in a dashboard or a report that someone can act on.
+
+**Currently:** Data Analyst at Duby (since January 2026), building dashboards and data
+automations for small and medium-sized businesses.
+
+**Before:** statistical research with the Sergipe State Treasury (Sefaz) and the Federal
+University of Sergipe (2025).
+
+## What I work with
+
+| Area | Tools |
+|---|---|
+| Analysis and statistics | R, Python (pandas, statsmodels), forecasting, hypothesis testing |
+| Data engineering | SQL, dbt, DuckDB, Parquet, Airflow, GitHub Actions |
+| Reporting | Power BI, Quarto, Observable Plot |
+
+## Contact
+
+The best way to reach me is [LinkedIn](https://www.linkedin.com/in/arthur-teixeira-b93619215).
+Code is on [GitHub](https://github.com/TucoTeixeira).
