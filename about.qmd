@@ -2,19 +2,20 @@
 title: "About"
 ---
 
-::: {.callout-note}
-**Draft for Arthur to review.** Replace this text in your own words; keep it short.
-:::
+Hi! I'm Arthur, a data analyst with a background in statistics. I help businesses turn their
+data into decisions: I build the pipelines that collect and check the data, the models that
+explain it, and the dashboards people actually use.
 
-I'm a statistics student and a data analyst. I build the whole path from raw data to a
-decision: collecting and cleaning the data, testing it, modelling it, and presenting the result
-in a dashboard or a report that someone can act on.
+I study Statistics at the Federal University of Sergipe (UFS), in Brazil, where I have worked on
+two research projects:
 
-**Currently:** Data Analyst at Duby (since January 2026), building dashboards and data
-automations for small and medium-sized businesses.
+- **Tax gap estimation (2025):** with the Sergipe State Treasury (Sefaz), estimating the tax gap,
+  the difference between the tax that should be collected and what is actually collected.
+- **Diabetes in Brazil (ongoing):** a nationwide study of diabetes mellitus built on public health
+  records of deaths and hospital admissions.
 
-**Before:** statistical research with the Sergipe State Treasury (Sefaz) and the Federal
-University of Sergipe (2025).
+I care about honest uncertainty: a forecast without a range is a guess. That is why my projects
+show how confident a model is, not only its best estimate, and why the code behind them is open.
 
 ## What I work with
 
